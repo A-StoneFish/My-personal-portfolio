@@ -1,102 +1,15 @@
-# Personal Portfolio
+# 石头鱼的作品集
 
-**A Creative Space for Ideas, Design & Interactive Experiences.**
+你好，我是石头鱼。我把大学这几年做的东西，收进了一个蓝色文件夹。
 
-一个个人数字作品集网站，用于展示个人项目、产品设计、交互体验与创意实践。
+**[打开作品集，翻翻看](https://stonefish.work/)**
 
-网站以视觉设计和交互体验为核心，将不同领域的作品整合到统一的数字空间中，希望通过更加直观、生动的方式呈现创意从构想到落地的过程。
+第一次来，可以先抽出中间那张卡片，玩玩《广金风云录》。到了大四，公告栏上会出现两张海报，一张写着「考研冲刺班」，另一张写着「名企校招」。我把选项藏在了海报里。你会先点哪张？
 
-## ✨ Overview
+这张卡片里还有两个项目。一个是校园失物招领工作台。要是好几个人都丢了白耳机，值班的同学可以把捡到和丢失的时间、地点放在一起对照。另一个是揭阳古城全景漫游。站在进贤门前，拖动画面就能转身看看街对面。
 
-This portfolio brings together a collection of projects across product design, interactive development, digital storytelling, and creative exploration.
+**左边是海报。** 给校司仪队做《声声不息》时，我把舞台搬到了一支麦克风上。另一组叫《大自然装进文字》，试着从「夏」字中间往里看，能看见教学楼下停着的一排单车。
 
-不同于传统的静态简历，本项目更注重作品本身的呈现，通过交互式展示、视觉叙事与项目介绍，让访客能够深入了解每个作品背后的设计思路与实现过程。
+**右边是六本画册。** 里面有我讲潮汕民居、万神殿和金陵十二钗时用的幻灯片，也有寒假宣讲和班委竞选的几页。鼠标停在哪一本上，就会翻开哪一本。滚动滚轮翻页，在手机上左右滑就好。
 
-## 🎨 Featured Works
-
-### 01. Interactive Storytelling
-**Guangjin Chronicles**
-
-一个以校园青春故事为背景的交互式文字游戏。
-
-- Branching narratives and interactive choices
-- Character illustrations and scene transitions
-- Background music and sound effects
-- Web-based interactive storytelling experience
-
-### 02. Virtual Reality & Digital Heritage
-**Jieyang Ancient City VR Tour**
-
-一个面向历史文化街区的 VR 全景导览项目。
-
-- 145 panoramic scenes
-- Interactive hotspots and scene navigation
-- Virtual tour routes and map integration
-- Digital presentation of local cultural heritage
-
-### 03. Product Design & Frontend Development
-**Campus Lost & Found**
-
-一个面向高校失物招领场景的管理工作台交互原型。
-
-- Dashboard and information architecture
-- UI/UX design and interaction prototyping
-- Multi-page interactive experience
-- Responsive layout implementation
-
-### 04. Creative Visual Projects
-
-A collection of visual experiments and creative works, including AI-assisted video production, graphic design, and digital content creation.
-
-## 🛠️ Technologies & Tools
-
-- **Design:** Figma, Photoshop, Lightroom
-- **Frontend:** HTML, CSS, JavaScript, Vue 3
-- **Creative Tools:** AI-assisted creation and visual production
-- **Deployment:** GitHub Pages
-
-## 💡 Design Philosophy
-
-The portfolio focuses on three principles:
-
-- **Visual Clarity** — Clear information hierarchy and consistent visual language.
-- **Interaction First** — Making the experience engaging rather than simply displaying static content.
-- **From Ideas to Reality** — Highlighting the process of transforming concepts into functional experiences.
-
-## 🚀 Getting Started
-
-To explore the portfolio, visit the live website.
-
-To run the project locally, clone the repository:
-
-```bash
-git clone <repository-url>
-```
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
-Build for production:
-
-```bash
-npm run build
-```
-
-## 📌 About This Project
-
-This portfolio is an ongoing personal project. New works, experiments, and creative explorations will be added as the collection grows.
-
-Every project represents an attempt to turn an idea into something tangible.
-
----
-
-**Designed & Developed with curiosity and creativity.**
+最后，左上角那条小鱼也有份工作。它吐音符的时候，点一下就安静了。再点一下，泡泡又会变回音符。
