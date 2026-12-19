@@ -30,9 +30,55 @@ header{
   z-index:10;position:fixed;inset:0 0 auto;height:var(--header);padding:0 var(--margin);
   justify-content:space-between;transition:background-color .25s,box-shadow .25s;
 }
-.brand{font-size:26px;letter-spacing:-1.5px;font-weight:850;gap:9px}
-.brand img{width:42px;transition:transform .35s}
-.brand:hover img{transform:rotate(-13deg) translateY(-3px)}
+.identity{display:flex;align-items:center}
+.brand{font-size:26px;letter-spacing:-1.5px;font-weight:850}
+/* Keep the 64 × 48 original vector still and show only the particles of each 124 × 80 loop. */
+.sound-fish{
+  --fish:42px;display:flex;align-items:center;justify-content:flex-start;
+  width:calc(var(--fish)*1.47);height:44px;flex:none;position:relative;border-radius:10px;
+}
+.fish-mark{
+  position:relative;width:var(--fish);aspect-ratio:4/3;
+  background:url('assets/fish.svg') no-repeat center/contain;pointer-events:none
+}
+.fish-mark::before,.fish-mark::after{
+  content:"";position:absolute;left:0;bottom:0;width:193.75%;aspect-ratio:124/80;
+  background:no-repeat center/100% 100%;clip-path:inset(0 0 0 51.613%);transition:opacity .22s
+}
+.fish-mark::before{background-image:url('assets/fish-bubbles.gif')}
+.fish-mark::after{background-image:url('assets/fish-notes.gif');opacity:0}
+.sound-fish[aria-pressed=true] .fish-mark::before{opacity:0}
+.sound-fish[aria-pressed=true] .fish-mark::after{opacity:1}
+.rail .sound-fish{--fish:43px;margin-right:max(0px,calc(24px - var(--margin)))}
+.tools .sound-fish{
+  --fish:27px;width:61px;height:39px;padding:12px 0 0 6px;background:var(--paper);border-radius:22px
+}
+.sound-fish::after{
+  content:attr(data-hint);pointer-events:none;position:absolute;top:calc(100% + 5px);left:-4px;
+  width:max-content;padding:8px 14px 9px;border-radius:5px 14px 14px 14px;
+  font:600 14px/1.4 DM,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.035em;
+  color:var(--blue);background:linear-gradient(-2deg,#ffe676 68%,transparent 72%) center bottom 9px / 70% 6px no-repeat,white;
+  box-shadow:0 1px 3px #1823480c,0 6px 18px -6px #19305c38;
+  opacity:0;transform-origin:20px 0;transform:translateY(-5px) scale(.94);
+  transition:opacity .16s,transform .27s var(--spring)
+}
+.rail .sound-fish::after,.tools .sound-fish::after{
+  left:auto;right:0;transform-origin:75% 0;border-radius:14px 5px 14px 14px
+}
+.sound-fish:focus-visible::after{opacity:1;transform:rotate(-3deg)}
+@media(hover:hover){
+  .sound-fish:hover::after{opacity:1;transform:rotate(-3deg)}
+}
+.tools,.rail{z-index:8}
+.identity:has(.sound-fish:is(:hover,:focus-visible)) .hello{opacity:0}
+@media(prefers-reduced-motion:reduce){
+  .fish-mark::before,.fish-mark::after{
+    width:auto;aspect-ratio:auto;left:103%;bottom:28%;background-image:none;
+    color:var(--blue);clip-path:none;font:bold calc(var(--fish)*.46)/1 DM,sans-serif
+  }
+  .fish-mark::before{content:"°"}
+  .fish-mark::after{content:"♪"}
+}
 .github,.pill{
   padding:10px 18px;border-radius:99px;gap:9px;border:1.3px solid var(--ink);
   font-size:15px;font-weight:650;transition:background-color .2s,color .2s,transform .2s
@@ -280,7 +326,6 @@ dialog::backdrop{background:#0f141ba8;backdrop-filter:blur(10px)}
 }
 .tiny-folder:before{content:"";background:#3d83fa;border-radius:3px;position:absolute;width:53%;height:33%;left:0;top:-16%}
 .return:hover .tiny-folder{transform:rotate(-15deg) scale(1.17)}
-.signature{width:43px;transform:rotate(6deg)}
 #collection-title{
   position:absolute;left:50%;translate:-50% 0;display:flex;align-items:baseline;gap:.36em;
   white-space:nowrap;font-size:clamp(30px,min(4vw,6dvh),62px);letter-spacing:-.055em;line-height:1.15
@@ -524,8 +569,8 @@ dialog::backdrop{background:#0f141ba8;backdrop-filter:blur(10px)}
 }
 @media(max-width:760px){
   :root{--header:68px;--margin:5vw}
-  .brand{font-size:22px;gap:7px}
-  .brand img{width:36px}
+  .brand{font-size:22px}
+  .identity .sound-fish{--fish:36px}
   .github{padding:7px 12px;font-size:13px;gap:6px}
   .github .mini{display:none}
   .github .icon{width:18px;height:18px}
@@ -552,7 +597,7 @@ dialog::backdrop{background:#0f141ba8;backdrop-filter:blur(10px)}
   .work{padding:12px var(--margin) 4dvh}
   .rail{min-height:clamp(78px,11dvh,108px)}
   #collection-title{font-size:clamp(23px,5.8vw,32px)}
-  .signature{width:33px}
+  .rail .sound-fish{--fish:33px}
   .return{gap:4px;font-size:13px;padding:12px 6px 12px 0}
   .return span:last-child{display:none}
   .return svg{width:17px}
@@ -624,7 +669,8 @@ dialog::backdrop{background:#0f141ba8;backdrop-filter:blur(10px)}
   .my{left:-1.5em;top:.18em}
   .hint,.choose{top:52%;left:133%;font-size:.1em}
   .hint svg,.choose svg{display:none}
-  .brand{font-size:18px}.brand img{width:28px}
+  .brand{font-size:18px}
+  .identity .sound-fish,.rail .sound-fish{--fish:28px;width:44px}
   .rail{min-height:58px}
   #collection-title{font-size:24px}
   .work{padding-block:10px 20px}

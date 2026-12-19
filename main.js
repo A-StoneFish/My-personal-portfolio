@@ -76,6 +76,76 @@ const slidePath = (deck,i=0) => `assets/slides/${deck.id}/${number(i+1)}`;
 const slideCover = deck => `<img src="${slidePath(deck)}-sm.webp" alt="">`;
 
 const motion = matchMedia('(prefers-reduced-motion:reduce)');
+// All three copies of the logo control one soundtrack, including inside modal dialogs.
+const sound = (() => {
+  const controls = document.querySelectorAll('.sound-fish');
+  const track = new Audio('assets/audio/tree-shadows.mp3');
+  track.loop = true;
+  const clips = new Map();
+  for (const id of ['folder','card','click','hover','series','shutter','book','turn','back','close']) {
+    clips.set(id,new Audio('assets/audio/'+id+'.mp3'));
+  }
+  const hover = clips.get('hover');
+  hover.preservesPitch = false;
+  const pitches = [0.7937, 0.8909, 1, 1.1892, 1.3348];
+  const preference = 'stonefish.muted';
+  let muted = false, playing = false;
+  try { muted = localStorage.getItem(preference)==='yes'; } catch {}
+  function reflect(on) {
+    playing = on;
+    for (const btn of controls) {
+      btn.setAttribute('aria-pressed',String(on));
+      btn.dataset.hint = on ? '点击静音' : '点击播放';
+    }
+  }
+  function start() {
+    if (muted || document.hidden || !track.paused) return;
+    track.play().catch(()=>{ if(track.paused) reflect(false); });
+  }
+  function pause() {
+    track.pause();
+    for (const clip of clips.values()) clip.pause();
+    reflect(false);
+  }
+  track.addEventListener('playing',()=>reflect(!track.paused && !muted && !document.hidden));
+  for (const event of ['pause','waiting','error']) track.addEventListener(event,()=>reflect(false));
+  for (const btn of controls) btn.addEventListener('click',()=>{
+    muted = playing;
+    try { localStorage.setItem(preference,muted?'yes':'no'); } catch {}
+    if (muted) pause();
+    else start();
+  });
+  // If autoplay is blocked, retry on a gesture without consuming the first click on the fish.
+  for (const event of ['pointerdown','keydown','click']) {
+    document.addEventListener(event,e=>{
+      if (!e.target.closest('.sound-fish') && !e.ctrlKey && !e.metaKey && !e.altKey) start();
+    },true);
+  }
+  document.addEventListener('visibilitychange',()=>document.hidden?pause():start());
+  window.addEventListener('pagehide',pause);
+  window.addEventListener('pageshow',start);
+  reflect(false);
+  start();
+
+  let last = -Infinity, lastHover = -Infinity;
+  function cue(id,index=2) {
+    if (muted || document.hidden || track.paused) return;
+    const now = performance.now();
+    // A hover must never swallow the click immediately after it.
+    if (id==='hover') {
+      if (now-lastHover<135 || now-last<100) return;
+      lastHover = now;
+      hover.playbackRate = pitches[index%pitches.length];
+    } else {
+      if (now-last < (id==='card'?150:55)) return;
+      last = now;
+    }
+    const clip = clips.get(id);
+    clip.currentTime = 0;
+    clip.play().catch(()=>{});
+  }
+  return {cue};
+})();
 const collection = $('#collection'), viewer = $('#viewer'), project = $('#project');
 const pageByBook = decks.map(() => 0);
 const volumes = $('.volumes'), folio = $('.folio'), spread = $('.spread'), paper = $('.book-print');
@@ -97,6 +167,7 @@ function renderBook(index,page=pageByBook[index],animate=true) {
   const changing = index !== openedBook;
   const oldPage = pageByBook[index];
   if (!changing && oldPage === page) return;
+  if (animate && openedBook>=0) sound.cue(changing?'book':page<oldPage?'back':'turn');
   const oldImage = paper.querySelector('.full-page');
   openedBook = index;
   pageByBook[index] = page;
@@ -282,6 +353,7 @@ sheets.innerHTML = categories.map(({id,title,count,unit,front,back,last},i) => `
 const narrow = matchMedia('(max-width:760px)');
 let pinned = false;
 function setOpen(open) {
+  if (open!==desk.classList.contains('open')) sound.cue(open?'folder':'close');
   if (!open) pinned = false;
   desk.classList.toggle('open',open);
   sheets.inert = !open;
@@ -311,6 +383,7 @@ desk.addEventListener('click', e => {
     return;
   }
   const open = !pinned;
+  if (open && desk.classList.contains('open')) sound.cue('click');
   pinned = open;
   mouseSuppressed = !open;
   setOpen(open);
@@ -322,6 +395,7 @@ desk.addEventListener('focusout', () => {
   });
 });
 document.addEventListener('pointerdown', e => {
+  if (e.target.closest('.sound-fish')) return;
   if (!desk.contains(e.target) && !$('dialog[open]')) {
     mouseSuppressed = false;
     setOpen(false);
@@ -329,6 +403,7 @@ document.addEventListener('pointerdown', e => {
   if (!e.target.closest('.brand')) $('.brand').setAttribute('aria-expanded','false');
 });
 $('.brand').addEventListener('click',e=>{
+  sound.cue('click');
   const button=e.currentTarget;
   button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded')!=='true'));
 });
@@ -343,7 +418,10 @@ for (const link of sheets.children) {
     hand.textContent = scripts[link.hash.slice(1)];
     if (!motion.matches) hand.animate([{transform:'translateY(5px) rotate(-7deg)',opacity:.25},{transform:'none',opacity:1}],{duration:260});
   };
-  link.addEventListener('pointerenter',name);
+  link.addEventListener('pointerenter',e=>{
+    if (e.pointerType==='mouse' && desk.classList.contains('open')) sound.cue('card');
+    name();
+  });
   link.addEventListener('focus',name);
   const leave = ()=>{ hand.textContent='Pick one!'; };
   link.addEventListener('pointerleave',leave);
@@ -425,6 +503,7 @@ async function showPanorama(host) {
     e.preventDefault();
   });
   function recenter() {
+    sound.cue('click');
     orient();
     view.focus({preventScroll:true});
   }
@@ -457,7 +536,22 @@ function showProject(i) {
 }
 const series=$('.series'), pictures=$('.pictures');
 series.innerHTML=albums.map((set,i)=>`<button data-series="${i}">${set.title}<small>${number(set.prints.length)}</small></button>`).join('');
+// Only deliberate movement counts. Cards can also slide under a still pointer on entry.
+function posterFeedback(button,index) {
+  let inside=false;
+  button.addEventListener('pointermove',e=>{
+    if (inside || e.pointerType!=='mouse' || e.buttons || viewer.open || leaving) return;
+    inside=true;
+    sound.cue('hover',index);
+  });
+  button.addEventListener('pointerleave',()=>inside=false);
+  button.addEventListener('focus',()=>{
+    if (button.matches(':focus-visible')) sound.cue('hover',index);
+  });
+}
+Array.from(series.children).forEach((btn,i)=>posterFeedback(btn,i*2));
 function showSeries(i) {
+  if (i!==chosenSeries) sound.cue('series');
   chosenSeries=i;
   for (const tab of series.children) tab.setAttribute('aria-pressed',String(+tab.dataset.series===i));
   const set=albums[i], n=set.prints.length;
@@ -470,13 +564,14 @@ function showSeries(i) {
         <span><small>${number(k+1)}</small>${title}</span>
       </span></button>`;
   }).join('');
+  Array.from(pictures.children).forEach(posterFeedback);
   $('.album-note').textContent=set.text;
 }
 collection.addEventListener('click',e=>{
   const btn=e.target.closest('button');
   if(!btn) return;
   const {project,series,art}=btn.dataset;
-  if (project!==undefined && +project!==chosenProject) showProject(+project);
+  if (project!==undefined && +project!==chosenProject) { sound.cue('click'); showProject(+project); }
   if (series!==undefined && +series!==chosenSeries) showSeries(+series);
   if (art!==undefined) showAlbum(albums[chosenSeries],+art);
 });
@@ -501,6 +596,7 @@ function fly(inward) {
 function openCollection(id,remember=true) {
   const category=categories.find(c=>c.id===id);
   if(!category || leaving) return;
+  if (remember) sound.cue('click');
   current=id;
   clearTimeout(closeTimer);
   pinned=true;
@@ -517,6 +613,7 @@ function openCollection(id,remember=true) {
 }
 async function returnHome() {
   if(!collection.open || leaving) return;
+  sound.cue('close');
   leaving=true;
   if (!motion.matches){
     fly(false);
@@ -563,6 +660,7 @@ wheelReader(screenBox,delta=>{
   return true;
 });
 viewer.addEventListener('close',()=>{
+  sound.cue('click');
   if(album?.slides) renderBook(album.book,active,false);
   if (history.state?.lightbox && !viewer.open) history.back();
 });
@@ -574,10 +672,12 @@ function showAlbum(collection,i,remember=true) {
   $('.thumbs').innerHTML = album.prints.map(([file,title],k)=>
     `<button data-frame="${k}" aria-label="查看${title}"><img src="${album.slides?file+'-sm.webp':preview(file)}" alt=""></button>`).join('');
   viewer.showModal();
-  setFrame(i);
+  setFrame(i,true);
 }
-function setFrame(i) {
+function setFrame(i,opening=false) {
   const total = album.prints.length;
+  if (opening) sound.cue(album.slides?'click':'shutter');
+  else if (i!==active) sound.cue(album.slides?(i<active?'back':'turn'):'card');
   active = (i+total)%total;
   const [id,title,alt] = album.prints[active];
   $('#art-count').textContent = total === 1 ? '单页设计' : `${album.slides?'选页  ':''}${number(active+1)} / ${number(total)}`;
@@ -611,6 +711,7 @@ function applyTransform() {
   artImage.style.transform = `translate(${offsetX}px,${offsetY}px) scale(${scale})`;
 }
 function setZoom(on,x=0,y=0) {
+  if (on && scale===1) sound.cue(album.slides?'click':'shutter');
   scale = on ? 2.4 : 1;
   offsetX = x*(1-scale);
   offsetY = y*(1-scale);
