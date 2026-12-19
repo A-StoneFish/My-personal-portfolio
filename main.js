@@ -9,7 +9,7 @@ const projects = [
       '大四那年，公告栏上并排贴着两张海报。一张写着「考研冲刺班」，另一张写着「名企校招」。',
       '我把选项藏在了海报里。你会先点哪张？'
     ],
-    url: 'https://a-stonefish.github.io/gduf-chronicles/?v=9', action: '在线试玩'
+    url: 'https://game.stonefish.work/?v=9', action: '在线试玩'
   },
   {
     id: 'lost', title: '校园失物招领', category: 'AI 管理工作台',
@@ -19,7 +19,7 @@ const projects = [
       '「我的也是白的！」光看照片，谁的耳机都像。',
       '我把「捡到了」和「弄丢了」放在同一屏。让 AI 先挑出几条线索，值班的同学再对一对时间和地点。'
     ],
-    url: 'https://a-stonefish.github.io/campus-lost-found/', action: '体验工作台'
+    url: 'https://lost.stonefish.work/', action: '体验工作台'
   },
   {
     id: 'vr', title: '揭阳古城 VR 漫游', category: '720 云 · 全景摄影',
