@@ -9,7 +9,7 @@ const projects = [
       '大四那年，公告栏上并排贴着两张海报。一张写着「考研冲刺班」，另一张写着「名企校招」。',
       '我把选项藏在了海报里。你会先点哪张？'
     ],
-    url: 'https://game.stonefish.work/?v=9', action: '在线试玩'
+    url: 'https://game.stonefish.work/', action: '在线试玩'
   },
   {
     id: 'lost', title: '校园失物招领', category: 'AI 管理工作台',
