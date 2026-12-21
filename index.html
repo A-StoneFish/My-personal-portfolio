@@ -5,6 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
   <title>Stonefish · 个人作品集</title>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="5051e328-f1e5-4256-92c8-b26d43e7c329"
+  data-domains="stonefish.work,www.stonefish.work,game.stonefish.work,lost.stonefish.work"
+  data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"
+  data-fetch-credentials="omit" data-performance="false" data-errors="false"></script>
+<script>
+(() => {
+  document.addEventListener('click', e => {
+    if (!window.umami?.track) return;
+    const item = e.target.closest?.('#sheets .print, [data-project], [data-art], [data-deck], .pill[href]');
+    if (!item) return;
+    let action, label;
+    if (item.matches('.pill')) {
+      action = '进入项目';
+      label = item.textContent.trim();
+    } else if (item.matches('[data-art]')) {
+      action = '查看海报';
+      label = item.querySelector('.poster-paper > span')?.lastChild?.textContent;
+    } else if (item.matches('[data-project]')) {
+      action = '选择项目';
+      label = item.lastElementChild?.textContent;
+    } else {
+      action = item.matches('[data-deck]') ? '选择PPT' : '打开分类';
+      label = item.getAttribute('aria-label')?.split('，')[0];
+    }
+    if (label) window.umami.track(action, { work: label.trim() });
+  }, true);
+})();
+</script>
   <meta name="description" content="Stonefish 的个人作品集。试玩《广金风云录》，体验校园失物招领工作台，从进贤门走进揭阳古城 VR 全景，翻阅海报设计和 PPT 选页。">
   <link rel="icon" href="assets/fish.svg">
   <link rel="stylesheet" href="style.css">
