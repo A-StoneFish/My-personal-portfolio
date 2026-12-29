@@ -711,3 +711,13 @@ dialog::backdrop{background:#0f141ba8;backdrop-filter:blur(10px)}
   .turn{display:none}
 }
 
+
+#project .english{aspect-ratio:1366/820}
+@media(max-width:760px){
+ .projects .project-card{width:24%;min-width:0;text-wrap:balance}
+ .projects .small-print{width:95%}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .projects .project-card{width:auto}
+ .projects .small-print{width:52px}
+}

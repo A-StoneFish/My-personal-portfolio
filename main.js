@@ -22,6 +22,16 @@ const projects = [
     url: 'https://lost.stonefish.work/', action: '体验工作台'
   },
   {
+    id: 'english', title: '期末英语复习清单', category: '英语复习工具',
+    summary: '把散在几本书里的考试重点，收进一张清单。',
+    cover: '<img src="assets/english.webp" alt="期末英语复习清单首页，五张彩色手帐卡片对应五种题型">',
+    text: [
+      '「老妈喜欢在舞台中间跳舞。」这句话，能帮我记住三道听力题的答案。',
+      '期末复习时，我把这样的口诀画成了小插图，藏进听力题旁的锦囊。点开看看，你还能想起哪三个词？'
+    ],
+    url: 'https://english.stonefish.work/', action: '打开复习清单'
+  },
+  {
     id: 'vr', title: '揭阳古城 VR 漫游', category: '720 云 · 全景摄影',
     summary: '从进贤门出发，拐进揭阳的老街小巷。',
     cover: '<img src="assets/vr/jinxianmen.webp" alt="揭阳古城进贤门正面，石板路穿过绿篱，通向红柱绿瓦的三层城楼">',
@@ -516,7 +526,7 @@ async function showPanorama(host) {
 let current='', chosenProject=0, chosenSeries=0, stopPano, leaving=false;
 const projectTabs=$('.projects');
 projectTabs.innerHTML=projects.map((p,i)=>`
-  <button class="project-card" data-project="${i}" style="--lean:${[-4,2,-3][i]}deg">
+  <button class="project-card" data-project="${i}" style="--lean:${[-4,2,-2,3][i]}deg">
     <span class="small-print">${cover(p)}</span><span>${p.title}</span>
   </button>`).join('');
 function showProject(i) {
