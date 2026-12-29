@@ -24,7 +24,7 @@ const projects = [
   {
     id: 'english', title: '期末英语复习清单', category: '英语复习工具',
     summary: '按五种期末题型整理的英语复习资料。',
-    cover: '<img src="assets/english.webp?v=2" alt="期末英语复习清单首页，五张彩色手帐卡片对应五种题型">',
+    cover: '<img src="assets/english.webp?v=3" alt="期末英语复习清单首页，五张彩色手帐卡片对应五种题型">',
     text: [
       '我把这学期的英语复习资料按听力、专业术语、阅读、翻译和作文分成了五部分。',
       '听力题答错了，点题号就能定位到原文。练习翻译时，可以筛出重点段落，遮住译文自己翻一遍。'
